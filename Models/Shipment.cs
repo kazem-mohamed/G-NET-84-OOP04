@@ -52,6 +52,10 @@ public abstract class Shipment
         private set => _destination = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    public abstract decimal EstimatedCost { get; }
+
+    public abstract void PrintShipment();
+
     private static string RequireText(string value, string parameterName)
     {
         if (string.IsNullOrWhiteSpace(value))
