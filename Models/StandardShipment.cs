@@ -1,6 +1,8 @@
+using SmartDeliveryManagementSystem.Contracts;
+
 namespace SmartDeliveryManagementSystem.Models;
 
-public sealed class StandardShipment : Shipment
+public sealed class StandardShipment : Shipment, ITrackable
 {
     public StandardShipment(
         string trackingCode,
@@ -13,6 +15,8 @@ public sealed class StandardShipment : Shipment
     }
 
     public override decimal EstimatedCost => DeliveryFee;
+
+    public string GetTrackingStatus() => $"Shipment {TrackingCode} is Ready.";
 
     public override void PrintShipment()
     {
