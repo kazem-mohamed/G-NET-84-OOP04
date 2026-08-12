@@ -2,7 +2,7 @@ using SmartDeliveryManagementSystem.Contracts;
 
 namespace SmartDeliveryManagementSystem.Models;
 
-public sealed class InternationalShipment : Shipment, ITrackable
+public sealed class InternationalShipment : Shipment, ITrackable, IInsurable
 {
     private const decimal InternationalSurchargeRate = 0.30m;
 
@@ -19,6 +19,8 @@ public sealed class InternationalShipment : Shipment, ITrackable
     public override decimal EstimatedCost => DeliveryFee * (1 + InternationalSurchargeRate);
 
     public string GetTrackingStatus() => $"Shipment {TrackingCode} has been Delivered.";
+
+    public decimal CalculateInsurance() => EstimatedCost * 0.12m;
 
     public override void PrintShipment()
     {
